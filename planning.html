@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner</title>
+    <link rel="stylesheet" href="./dist/output.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fb.css">
+</head>
+
+<body>
+
+    <!-- TOAST -->
+    <div id="toast-container" class="fixed top-[80px] right-[40px] text-[20px] z-[100] flex flex-col gap-3"></div>
+
+    <div class="wrapper">
+
+        <!-- HEADER -->
+        <div class="section bg-[#015AD0]">
+            <div class="container flex justify-between items-center w-full py-[20px]">
+                <div>
+                    <a class="header-link text-[30px] font-bold text-white" href="index.html"
+                        target="_blank">Travelapp</a>
+                </div>
+
+                <div class="flex items-center gap-[40px] text-[20px] font-semibold text-white">
+                    <a href="" class="header-link">About us</a>
+                    <a href="planning.html" target="_blank" class="header-link">Planning</a>
+
+                    <a id="myPlansBtn" href="MyPlans.html" target="_blank" class="hidden" class="header-link">My
+                        Plans</a>
+
+                    <button id="signUpBtn"
+                        class="border border-white px-4 py-2 rounded hover:bg-white hover:text-[#015AD0] transition">Sign
+                        Up</button>
+
+                    <button id="signInBtn"
+                        class="border border-white px-4 py-2 rounded hover:bg-white hover:text-[#015AD0] transition">Sign
+                        In</button>
+
+                    <button id="signOutBtn"
+                        class="hidden border border-white px-4 py-2 rounded hover:bg-red-500 hover:border-red-500 transition">Sign
+                        Out</button>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Modal Template -->
+        <div id="modalSignUp" class="fixed inset-0 bg-black bg-opacity-50 hidden flex justify-center items-center z-50">
+            <div class="bg-white p-8 rounded-lg w-[400px] relative text-black">
+                <span class="close-modal absolute top-2 right-4 text-2xl cursor-pointer">&times;</span>
+                <h2 class="text-2xl font-bold mb-4">Create Account</h2>
+                <form id="formSignUp" class="flex flex-col gap-4">
+                    <input type="text" id="signupUsername" placeholder="Ваше Ім'я" required
+                        class="border p-2 rounded text-black">
+
+                    <input type="email" id="signupEmail" placeholder="Email" required
+                        class="border p-2 rounded text-black">
+                    <input type="password" id="signupPassword" placeholder="Password" required
+                        class="border p-2 rounded text-black">
+
+                    <button type="submit"
+                        class="bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="modalSignIn" class="fixed inset-0 bg-black bg-opacity-50 hidden flex justify-center items-center z-50">
+            <div class="bg-white p-8 rounded-lg w-[400px] relative text-black">
+                <span class="close-modal absolute top-2 right-4 text-2xl cursor-pointer">&times;</span>
+                <h2 class="text-2xl font-bold mb-4">Welcome Back</h2>
+                <form id="formSignIn" class="flex flex-col gap-4">
+                    <input type="email" id="signinEmail" placeholder="Email" required
+                        class="border p-2 rounded text-black">
+                    <input type="password" id="signinPassword" placeholder="Password" required
+                        class="border p-2 rounded text-black">
+                    <button type="submit" class="bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Log In</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- BANNER -->
+        <div
+            class="section bg-gradient-to-b from-[#015AD0] to-[#051832] h-[500px] flex justify-center items-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-5 bg-no-repeat bg-center bg-cover"
+                style="background-image: url('https://placehold.co/1920x500/000000/FFF?text=TRAVEL+PATTERN');"></div>
+            <div class="z-10 flex flex-col gap-[20px] justify-center items-center text-center px-4 w-full max-w-4xl">
+                <h1
+                    class="text-3xl md:text-8xl font-extrabold text-yellow-300 tracking-wider mb-2 drop-shadow-lg transition-all duration-300">
+                    WELCOME!</h1>
+                <p class="text-xl md:text-4xl font-light text-white mb-8 drop-shadow-md">Find your next adventure. Where
+                    do you want to go?</p>
+
+            </div>
+        </div>
+
+
+        <!-- TRIP NAME -->
+        <div class="section pb-[20px]">
+            <div class="container bg-[#f9f5ea] rounded-[30px] p-6 flex flex-col md:flex-row items-center gap-4">
+                <label for="tripName" class="font-semibold text-blue-600 text-xl md:text-2xl">Trip Name:</label>
+                <input type="text" id="tripName" value="Enter name of trip!"
+                    class="flex-grow p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-lg md:text-xl">
+            </div>
+        </div>
+
+        <!-- MAP SECTION -->
+        <div id="map-section" class="section pb-[40px] hidden">
+            <div class="container bg-[#f9f5ea] rounded-[30px] p-6">
+                <h2 class="text-3xl font-bold mb-4 text-blue-600">Your Routes</h2>
+                <div class="flex flex-col gap-4">
+                    <input id="start" type="text" placeholder="Start point"
+                        class="p-3 rounded-lg border border-gray-300 text-blue-600">
+                    <input id="end" type="text" placeholder="Destination"
+                        class="p-3 rounded-lg border border-gray-300 text-blue-600">
+                    <button id="buildRouteBtn" class="bg-blue-600 text-white py-3 rounded-lg text-xl">Build
+                        Route</button>
+                </div>
+                <div id="addLocationWrapper"></div>
+                <div id="map" class="w-full h-[500px] mt-6 rounded-xl border"></div>
+
+                <button id="rebuildBtn" class="bg-red-600 text-white py-3 px-6 rounded-lg text-xl mt-4">Rebuild
+                    Map</button>
+            </div>
+        </div>
+
+        <!-- DATES AND CALCUL -->
+        <div class="section pb-[40px]">
+            <div class="container bg-[#f9f5ea] rounded-[30px] p-6 shadow-lg">
+                <h2 class="text-3xl font-bold mb-6 text-blue-600 text-center">Travel Planner & Budget</h2>
+
+                <div class="flex flex-col md:flex-row gap-8">
+
+                    <!-- DATES SECTION -->
+                    <div class="flex-1 bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-gray-700">Travel Dates</h3>
+                        <div class="flex flex-col gap-4">
+                            <div class="flex flex-col">
+                                <label for="departureDate" class="mb-1 font-semibold text-gray-600">Departure
+                                    Date</label>
+                                <input type="date" id="departureDate"
+                                    class="text-blue-600 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="flex flex-col">
+                                <label for="returnDate" class="mb-1 font-semibold text-gray-600">Return Date</label>
+                                <input type="date" id="returnDate"
+                                    class="text-blue-600 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BUDGET CALCULATOR -->
+                    <div class="flex-1 bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4 text-gray-700">Budget Calculator</h3>
+                        <div class="flex flex-col gap-4">
+                            <div class="flex flex-col">
+                                <label for="accommodation" class="mb-1 font-semibold text-gray-600">Accommodation
+                                    ($)</label>
+                                <input type="number" id="accommodation" min="0" value="0"
+                                    class="text-blue-600 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div class="flex flex-col">
+                                <label for="transport" class="mb-1 font-semibold text-gray-600">Transport ($)</label>
+                                <input type="number" id="transport" min="0" value="0"
+                                    class="text-blue-600 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div class="flex flex-col">
+                                <label for="food" class="mb-1 font-semibold text-gray-600">Food ($)</label>
+                                <input type="number" id="food" min="0" value="0"
+                                    class="text-blue-600 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div class="flex flex-col">
+                                <label for="entertainment" class="mb-1 font-semibold text-gray-600">Entertainment
+                                    ($)</label>
+                                <input type="number" id="entertainment" min="0" value="0"
+                                    class="text-blue-600 p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+
+                            <button id="calculateBudgetBtn"
+                                class=" bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+                                Calculate
+                            </button>
+
+                            <p id="totalBudget" class="mt-4 text-lg font-bold text-gray-700">Total: $0</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- розрахунок загального бюджету -->
+        <script>
+            const accommodation = document.getElementById('accommodation');
+            const transport = document.getElementById('transport');
+            const food = document.getElementById('food');
+            const entertainment = document.getElementById('entertainment');
+            const totalBudget = document.getElementById('totalBudget');
+            const calculateBtn = document.getElementById('calculateBudgetBtn');
+
+            calculateBtn.addEventListener('click', () => {
+                const total =
+                    Number(accommodation.value) +
+                    Number(transport.value) +
+                    Number(food.value) +
+                    Number(entertainment.value);
+                totalBudget.textContent = `Total: $${total}`;
+            });
+        </script>
+
+
+        <!-- BUTTON SAVE PLAN -->
+        <div class="section pb-[40px]">
+            <button id="savePlanBtn"
+                class="bg-blue-600 text-white px-6 py-3 rounded-lg text-xl hover:bg-blue-700 transition">
+                SAVE PLAN
+            </button>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="section pt-[10px] ">
+        <div class="container">
+
+
+            <div class=" w-full py-[50px] px-[100px] bg-[#f9f5ea]  dark:bg-gray-900 rounded-t-[30px]">
+                <div
+                    class="flex  flex-wrap gap-[20px] justify-center items-start text-center 2xl:justify-between 2xl:items-start 2xl:text-left">
+
+
+                    <div class="flex flex-col gap-[10px] text-[#015AD0] pt-[20px]">
+                        <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Customer service</a>
+                        <a href="">Help Center</a>
+                        <a href="">Travel Tips & Guides</a>
+                        <a href="">FAQ</a>
+                        <a href="">Privacy Policy</a>
+                        <a href="">Terms of Use</a>
+                        <a href="">Report an Issue</a>
+                        <a href="">Take our feedback survey</a>
+                    </div>
+
+
+
+
+                    <div class="flex flex-col gap-[10px] text-[#015AD0] pt-[20px]">
+                        <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Using TravelApp</a>
+                        <a href="">Planning a trip</a>
+                        <a href="">Route & itinerary options</a>
+                        <a href="">Account & preferences</a>
+                    </div>
+
+
+
+                    <div class="flex flex-col gap-[10px] text-[#015AD0] pt-[20px]">
+                        <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Collaborate with
+                            us</a>
+                        <a href="">Affiliate program</a>
+                        <a href="">DS Center</a>
+                        <a href="">Seller Log In</a>
+                        <a href="">中国卖家入驻</a>
+                        <a href="">Non-Chinese Seller</a>
+                        <a href="">Registration</a>
+                        <a href="">Become a payment partner</a>
+                    </div>
+
+
+
+                    <div class="flex flex-col gap-[10px] text-[#015AD0] pt-[20px]">
+                        <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Using TravelApp</a>
+                        <a href="">Mobile App (iOS/Android)</a>
+                        <a href="">Web Version</a>
+                        <a href="">Offline Mode (saved routes)</a>
+                    </div>
+
+
+                    <div class="flex flex-col items-center justify-center gap-[10px] text-[#015AD0] hidden xl:block">
+                        <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Stay connected</a>
+                        <div class="flex gap-[10px] items-center ">
+                            <a href=""><img class="w-[30px] h-auto" src="images/contacts/facebook.png" alt=""></a>
+                            <a href=""><img class="w-[36px] h-auto" src="images/contacts/instagram.png" alt=""></a>
+                            <a href=""><img class="w-[36px] h-auto" src="images/contacts/twitter.png" alt=""></a>
+                            <a href=""><img class="w-[36px] h-auto" src="images/contacts/viber.png" alt=""></a>
+                            <a href=""><img class="w-[36px] h-auto" src="images/contacts/whatsapp.png" alt=""></a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="flex justify-between items-start gap-[50px] pt-[40px]">
+                    <div class="flex flex-col items-start max-w-[700px] gap-[30px] text-[#015AD0] hidden xl:block ">
+
+                        <div class="flex flex-col items-start gap-[16px] text-mainText2Grey">
+                            <a href="" class="font-bold text-[14px] text-[#015AD0] dark:text-white">Help</a>
+                            <a href="" class=" text-[14px] text-[#015AD0] dark:text-white">Help Center, Disputes &
+                                Reports,
+                                Return&refund policy, Report IPR infringement,
+                                Regulated Information,
+                                Integrity
+                                Compliance, Transparency Center, Submit report (non-registered users)</a>
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="flex flex-col items-start max-w-[700px] gap-[30px] text-[#015AD0] hidden xl:block ">
+
+                        <div class="flex flex-col items-start gap-[16px] text-[#015AD0] ">
+                            <a href="" class="font-bold text-[14px] text-[#015AD0] dark:text-white">TravelApp
+                                Multi-Language
+                                Sites:</a>
+                            <a href="">English, Ukrainian, Russian, Polish, German, French, Spanish, Italian,
+                                Portuguese,
+                                Dutch, Turkish, Japanese, Korean,
+                                Thai, Vietnamese, Arabic, Hebrew</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="w-full py-[20px] text-center px-[100px] bg-[#898989] text-mainBackWhite ">
+                <p>Intellectual Property Protection - Privacy Policy - Sitemap - Terms of Use - Information for EU
+                    consumers
+                    - Legal
+                    Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and
+                    Conditions
+                    for EU/EEA/UK
+                    Consumers - User Information Legal Enquiry Guide ©️2025 TravelApp. All rights reserved.
+
+                    增值电信业务经营许可证
+                    增值电信业务经营许可证 ghblevfq 浙公网安备 ghblevfq</p>
+            </div>
+        </div>
+    </div>
+
+
+    </div>
+    <script src="back.js"></script>
+    <script src="bask2.js"> </script>
+    <script src="script.js"> </script>
+
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDYe4Zzv0OpB8fGwhUKdHCUN5cndxt3hEU&libraries=places&callback=initGoogleMaps"> </script>
+</body>
+
+</html>

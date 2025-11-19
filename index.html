@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./dist/output.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fb.css">
+
+    <!-- Swiper CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+</head>
+
+<body>
+<div id="toast-container" class="fixed top-[80px] right-[40px] text-[20px] z-[100] flex flex-col gap-3">
+</div>
+
+    <div class="wrapper">
+        <!-- section1 header -->
+        <div class="section bg-[#015AD0]">
+            <div class="container">
+                <div class="flex justify-between items-center w-full py-[20px] ">
+                
+                    <div >
+                        <a class="text-[30px] font-bold text-white header-link" href="index.html" target="_blank">Travelapp</a>
+                    </div>
+                
+                    <div class="flex items-center gap-[40px] text-[20px] font-semibold  text-white">
+                        <a href="" class="header-link">About us</a>
+                        <a href="planning.html" target="_blank" class="header-link">Planning</a>
+                    
+                        <a id="myPlansBtn" href="MyPlans.html" target="_blank" class="hidden header-link">My Plans</a>
+                    
+                        <button id="signUpBtn"
+                            class="border border-white px-4 py-2 rounded hover:bg-white hover:text-[#015AD0] transition">Sign Up</button>
+                    
+                        <button id="signInBtn"
+                            class="border border-white px-4 py-2 rounded hover:bg-white hover:text-[#015AD0] transition">Sign In</button>
+                    
+                        <button id="signOutBtn"
+                            class="hidden border border-white px-4 py-2 rounded hover:bg-red-500 hover:border-red-500 transition">Sign
+                            Out</button>
+                    
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Modal Template -->
+        <div id="modalSignUp" class="fixed inset-0 bg-black bg-opacity-50 hidden flex justify-center items-center z-50">
+            <div class="bg-white p-8 rounded-lg w-[400px] relative text-black">
+                <span class="close-modal absolute top-2 right-4 text-2xl cursor-pointer">&times;</span>
+                <h2 class="text-2xl font-bold mb-4">Create Account</h2>
+                <form id="formSignUp" class="flex flex-col gap-4">
+                    <input type="text" id="signupUsername" placeholder="Ваше Ім'я" required
+                        class="border p-2 rounded text-black">
+        
+                    <input type="email" id="signupEmail" placeholder="Email" required class="border p-2 rounded text-black">
+                    <input type="password" id="signupPassword" placeholder="Password" required
+                        class="border p-2 rounded text-black">
+        
+                    <button type="submit" class="bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Register</button>
+                </form>
+            </div>
+        </div>
+        
+        <div id="modalSignIn" class="fixed inset-0 bg-black bg-opacity-50 hidden flex justify-center items-center z-50">
+            <div class="bg-white p-8 rounded-lg w-[400px] relative text-black">
+                <span class="close-modal absolute top-2 right-4 text-2xl cursor-pointer">&times;</span>
+                <h2 class="text-2xl font-bold mb-4">Welcome Back</h2>
+                <form id="formSignIn" class="flex flex-col gap-4">
+                    <input type="email" id="signinEmail" placeholder="Email" required class="border p-2 rounded text-black">
+                    <input type="password" id="signinPassword" placeholder="Password" required
+                        class="border p-2 rounded text-black">
+                    <button type="submit" class="bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Log In</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- section1 banner -->
+        <div class="section bg-gradient-to-b from-[#015AD0] to-[#051832] h-[500px] flex justify-center items-center relative ">
+            <div class="flex-col justify-center items-center  text-center pb-[30px]">
+                <h1 id="welcomeMessage" class="text-[60px] font-extrabold text-orange-500 tracking-wider mb-7"></h1>
+                <p class="text-[60px] font-bold text-white pb-[20px] ">PLAN YOUR PERFECT TRIP!</p>
+                
+                <a href="planning.html" target="_blank"
+                    class="bg-[#015AD0] text-white px-6 py-4 mt-[10px] rounded-lg font-bold hover:bg-opacity-90 transition transform inline-block pulse-button">
+                    START PLANNING
+                </a>
+
+            </div>
+        </div>
+
+        <!-- section info -->
+        <div class="section relative overflow-hidden pb-[40px]">
+            <div class="container  bg-[#f9f5ea] rounded-[30px] relative">
+
+                <div class=" flex flex-col relative z-10 gap-[40px] py-[40px] px-[20px]">
+
+                    <div class="mr-[600px] flex flex-col relative z-0">
+                        <div class="flex flex-col relative z-0 items-center max-w-xl mx-auto bg-[#f9f5ea] rounded-2xl shadow-[0_0_40px_0_rgba(1,90,208,0.8)] p-8 text-center transform transition-transform duration-300 hover:scale-105">
+                            <img  class="w-[30px] h-auto" src="images/properties/checklist.png" alt="">
+                            <h2 class="text-[25px] font-bold text-[#015AD0] mb-1">Plan Your Routes</h2>
+                            <div class="w-[230px] h-[4px] bg-[#015AD0] mx-auto mb-6"></div>
+                            <p class="text-[#356c7a] text-base leading-relaxed ">
+                            Create your perfect travel route, choose cities, dates, and locations,
+                            and we'll help you calculate the most convenient path and build your dream map 
+                            </p>
+                        </div>
+                        <div class="absolute right-[-620px] top-[20px] z-1">
+                            <img class="w-[1000px] h-auto" src="images/properties/line1.png" alt="">
+                        </div>
+                    </div>
+                    
+
+                    <div class="ml-[600px] relative z-0">
+                        <div
+                            class="relative z-0 flex flex-col items-center max-w-xl mx-auto bg-[#f9f5ea] rounded-2xl shadow-[0_0_40px_0_rgba(1,90,208,0.8)] p-8 text-center transform transition-transform duration-300 hover:scale-105">
+                            <img class="w-[30px] h-auto" src="images/properties/pin.png" alt="">
+                            <h2 class="text-[25px] font-bold text-[#015AD0] mb-1">Your Journey, Your Way</h2>
+                            <div class="w-[310px] h-[4px] bg-[#015AD0] mx-auto mb-6"></div>
+                            <p class="text-[#356c7a] text-base leading-relaxed ">
+                                Customize your travel plan, select cities and dates, and enjoy a stress-free adventure
+                            </p>
+                        </div>
+                            <div class="absolute left-[-770px] top-[-90px] z-1">
+                                 <img class="w-[1200px] h-auto" src="images/properties/line2.png" alt="">
+                            </div>
+                    </div>
+
+
+                    <div class="mr-[600px]">
+                        <div
+                            class="flex flex-col items-center max-w-xl mx-auto bg-[#f9f5ea] rounded-2xl shadow-[0_0_40px_0_rgba(1,90,208,0.8)] p-8 text-center transform transition-transform duration-300 hover:scale-105">
+                            <img class="w-[30px] h-auto" src="images/properties/hourglass.png" alt="">
+                            <h2 class="text-[25px] font-bold text-[#015AD0] mb-1">Adventure Awaits</h2>
+                            <div class="w-[260px] h-[4px] bg-[#015AD0] mx-auto mb-6"></div>
+                            <p class="text-[#356c7a] text-base leading-relaxed ">
+                                Plan your trips, explore hidden gems, and make memories that last forever
+                            </p>
+                        </div>
+                    
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- section popular -->
+         <div class="section pb-[40px]">
+            <div class="container bg-[#f9f5ea] rounded-[30px] py-[40px] px-[40px]">
+
+                <div class="flex flex-col">
+                    <h2 class="text-[30px] font-bold text-[#015AD0] pb-[20px] pl-[12px]">Popular destinations</h2>
+
+                    <div class="flex justify-center gap-[30px] flex-wrap">
+                    
+                    
+                        <div class="relative group overflow-hidden max-w-[420px] transition-transform duration-300 hover:scale-105">
+                            <img class="w-[500px] h-[300px] rounded-[30px]" src="./images/norway.jpg" alt="">
+                    
+                            <!-- Шторка, яка захоплює початкові елементи -->
+                            <div
+                                class="absolute left-0  bottom-[-100%] w-full rounded-[40px] bg-black bg-opacity-50 p-[20px] flex flex-col items-start transition-all duration-300 group-hover:bottom-0">
+                                <div class="flex items-center flex-wrap gap-[20px]">
+                                    <p class="font-[700] text-[20px] text-mainText3White leading-[110%] text-white">Norway</p>
+                                    <button
+                                        class="w-[142px] h-[40px] bg-[#015AD0] text-mainText3White py-[8px] px-[28px] rounded-[6px] text-[14px] font-[400] text-white">See more</button>
+                                </div>
+                                <!-- Додатковий текст -->
+                                <p class="text-gray-300 text-[15px] font-[500] mt-[10px]">Experience Norway’s dramatic fjords, majestic waterfalls, and rich cultural heritage in every corner</p>
+                            </div>
+                        </div>
+                    
+                    
+                    
+                        <div class="relative group overflow-hidden max-w-[420px] transition-transform duration-300 hover:scale-105">
+                            <img class="w-[500px] h-[300px] rounded-[30px]" src="./images/scandinavia.jpg" alt="">
+                    
+                            <!-- Шторка, яка захоплює початкові елементи -->
+                            <div
+                                class="absolute left-0  bottom-[-100%] w-full rounded-[40px] bg-black bg-opacity-50 p-[20px] flex flex-col items-start transition-all duration-300 group-hover:bottom-0">
+                                <div class="flex items-center flex-wrap gap-[20px]">
+                                    <p class="font-[700] text-[20px] text-mainText3White leading-[110%] text-white">Scandinavia</p>
+                                    <button
+                                        class="w-[142px] h-[40px] bg-[#015AD0] text-mainText3White py-[8px] px-[28px] rounded-[6px] text-[14px] font-[400] text-white">See more</button>
+                                </div>
+                                <!-- Додатковий текст -->
+                                <p class="text-gray-300 text-[15px] font-[500] mt-[10px]">Discover the magic of Scandinavia with its fjords, cozy towns, and breathtaking northern lights</p>
+                            </div>
+                        </div>
+                    
+                    
+                    
+                        <div class="relative group overflow-hidden max-w-[420px] transition-transform duration-300 hover:scale-105">
+                            <img class="w-[500px] h-[300px] rounded-[30px]" src="./images/kanada.jpg" alt="">
+                    
+                            <!-- Шторка, яка захоплює початкові елементи -->
+                            <div
+                                class="absolute left-0  bottom-[-100%] w-full rounded-[40px] bg-black bg-opacity-50 p-[20px] flex flex-col items-start transition-all duration-300 group-hover:bottom-0">
+                                <div class="flex items-center flex-wrap gap-[20px]">
+                                    <p class="font-[700] text-[20px] text-mainText3White leading-[110%] text-white">Canada</p>
+                                    <button
+                                        class="w-[142px] h-[40px] bg-[#015AD0] text-mainText3White py-[8px] px-[28px] rounded-[6px] text-[14px] font-[400] text-white">See more</button>
+                                </div>
+                                <!-- Додатковий текст -->
+                                <p class="text-gray-300 text-[15px] font-[500] mt-[10px]">Explore vast landscapes, stunning mountains, and vibrant cities across Canada for an unforgettable adventure</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+         </div>
+
+         <!-- section slider steps -->
+         <div class="section pb-[40px] ">
+            <div class="flex flex-col gap-[10px] container section-clouds  bg-[#f9f5ea] rounded-[30px] relative pt-[40px] pb-[40px] ">
+
+            <h2 class="text-[30px] font-bold text-[#015AD0] pb-[20px] pl-[12px] text-center">How it works?</h2>
+
+
+                <div class="swiper mySwiper ">
+                    <div class="swiper-wrapper">
+                        
+                        <div class="swiper-slide">
+                            <img src="images/step1.png" />
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/step2.png" />
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="images/step3.png" />
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+                
+                <!-- Swiper JS -->
+                <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+            </div>
+         </div>
+         
+        <!-- section play -->
+        <div class="section pb-[40px] ">
+            <div class="container bg-[url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1500&q=80')] bg-cover bg-center rounded-[30px] py-[40px] px-[40px] flex flex-col items-center gap-[50px]">
+                    <h2 class="text-[30px] font-bold text-[#ffffff] pb-[20px] pl-[12px] text-center">Play with Travelapp and get Status!</h2>
+
+                    <div>
+                        <div class="game_elements">
+                            <div class="boot_game">
+                                <canvas id="canvas" class="game_canvas" width="288" height="512"></canvas>
+                            </div>
+                        
+                            <div class="character_select_but">
+                                <div class="character_select">
+                                    <div class="character" data-character="boot">
+                                        <img src="img_game/boot.png" alt="Boot">
+                                    </div>
+                                    <div class="character" data-character="bird">
+                                        <img src="img_game/bird.png" alt="Bird">
+                                    </div>
+                                </div>
+                        
+                                <button id="game_relode_but" class="game_relode_but" type="button">REPLAY</button>
+                            </div>
+                            <span id="score_of_fb"></span>
+                        </div>
+                        <script src="JS/FB.js"></script>
+                    </div>
+
+            </div>
+        </div>
+
+        <!-- footer -->
+        <div class="section pt-[10px] ">
+                    <div class="container">
+
+                
+                    <div class=" w-full py-[50px] px-[100px] bg-[#f9f5ea]  dark:bg-gray-900 rounded-t-[30px]">
+                        <div
+                            class="flex  flex-wrap gap-[20px] justify-center items-start text-center 2xl:justify-between 2xl:items-start 2xl:text-left">
+                
+                
+                            <div class="flex flex-col gap-[10px] text-[#015AD0] pt-[20px]">
+                                <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Customer service</a>
+                                <a href="">Help Center</a>
+                                <a href="">Travel Tips & Guides</a>
+                                <a href="">FAQ</a>
+                                <a href="">Privacy Policy</a>
+                                <a href="">Terms of Use</a>
+                                <a href="">Report an Issue</a>
+                                <a href="">Take our feedback survey</a>
+                            </div>
+                
+                
+                
+                
+                            <div class="flex flex-col gap-[10px] text-[#015AD0] pt-[20px]">
+                                <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Using TravelApp</a>
+                                <a href="">Planning a trip</a>
+                                <a href="">Route & itinerary options</a>
+                                <a href="">Account & preferences</a>
+                            </div>
+                
+                
+                
+                            <div class="flex flex-col gap-[10px] text-[#015AD0] pt-[20px]">
+                                <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Collaborate with
+                                    us</a>
+                                <a href="">Affiliate program</a>
+                                <a href="">DS Center</a>
+                                <a href="">Seller Log In</a>
+                                <a href="">中国卖家入驻</a>
+                                <a href="">Non-Chinese Seller</a>
+                                <a href="">Registration</a>
+                                <a href="">Become a payment partner</a>
+                            </div>
+                
+                
+                
+                            <div class="flex flex-col gap-[10px] text-[#015AD0] pt-[20px]">
+                                <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Using TravelApp</a>
+                                <a href="">Mobile App (iOS/Android)</a>
+                                <a href="">Web Version</a>
+                                <a href="">Offline Mode (saved routes)</a>
+                            </div>
+                
+                
+                            <div class="flex flex-col items-center justify-center gap-[10px] text-[#015AD0] hidden xl:block">
+                                <a class="font-bold text-[14px] text-[#015AD0] dark:text-white" href="">Stay connected</a>
+                                <div class="flex gap-[10px] items-center ">
+                                    <a href=""><img class="w-[30px] h-auto" src="images/contacts/facebook.png" alt=""></a>
+                                    <a href=""><img class="w-[36px] h-auto" src="images/contacts/instagram.png" alt=""></a>
+                                    <a href=""><img class="w-[36px] h-auto" src="images/contacts/twitter.png" alt=""></a>
+                                    <a href=""><img class="w-[36px] h-auto" src="images/contacts/viber.png" alt=""></a>
+                                    <a href=""><img class="w-[36px] h-auto" src="images/contacts/whatsapp.png" alt=""></a>
+                
+                                </div>
+                            </div>
+                
+                        </div>
+                
+                
+                        <div class="flex justify-between items-start gap-[50px] pt-[40px]">
+                            <div class="flex flex-col items-start max-w-[700px] gap-[30px] text-[#015AD0] hidden xl:block ">
+                
+                                <div class="flex flex-col items-start gap-[16px] text-mainText2Grey">
+                                    <a href="" class="font-bold text-[14px] text-[#015AD0] dark:text-white">Help</a>
+                                    <a href="" class=" text-[14px] text-[#015AD0] dark:text-white">Help Center, Disputes & Reports, Return&refund policy, Report IPR infringement,
+                                        Regulated Information,
+                                        Integrity
+                                        Compliance, Transparency Center, Submit report (non-registered users)</a>
+                                </div>
+                
+                                
+                            </div>
+                
+                
+                            <div class="flex flex-col items-start max-w-[700px] gap-[30px] text-[#015AD0] hidden xl:block ">
+                
+                                <div class="flex flex-col items-start gap-[16px] text-[#015AD0] ">
+                                    <a href="" class="font-bold text-[14px] text-[#015AD0] dark:text-white">TravelApp Multi-Language Sites:</a>
+                                    <a href="">English, Ukrainian, Russian, Polish, German, French, Spanish, Italian, Portuguese, Dutch, Turkish, Japanese, Korean,
+                                    Thai, Vietnamese, Arabic, Hebrew</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                
+                    <div class="w-full py-[20px] text-center px-[100px] bg-[#898989] text-mainBackWhite ">
+                        <p>Intellectual Property Protection - Privacy Policy - Sitemap - Terms of Use - Information for EU consumers - Legal
+                        Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK
+                        Consumers - User Information Legal Enquiry Guide ©️2025 TravelApp. All rights reserved.
+                        
+                        增值电信业务经营许可证
+                        增值电信业务经营许可证 ghblevfq 浙公网安备 ghblevfq</p>
+                    </div>
+                </div>
+        </div>
+
+
+
+<!-- Floating Buttons -->
+<div class="floating-buttons fixed bottom-6 right-6 flex flex-col gap-4 z-50">
+    <!-- Повідомлення -->
+    <button id="openFeedbackBtn" class="bg-blue-600 p-3 rounded-full shadow-lg hover:bg-blue-700 transition">
+        <img src="images/free-icon-notification.png" class="w-6 h-6" alt="Feedback">
+    </button>
+
+    <!-- Повернутись вгору -->
+    <button id="scrollTopBtn" class="bg-green-600 p-3 rounded-full shadow-lg hover:bg-green-700 transition rotate-180">
+        <img src="images/icon-arrow-up.png" class="w-6 h-6" alt="Scroll Top">
+    </button>
+</div>
+
+<!-- Модальне вікно зворотного зв’язку -->
+<div id="feedbackModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex justify-center items-center z-50">
+    <div class="bg-white p-6 rounded-lg w-96 relative">
+        <span id="closeFeedbackBtn" class="absolute top-2 right-3 text-2xl cursor-pointer text-blue-600">&times;</span>
+        <h2 class="text-xl font-bold mb-2 text-blue-500">Leave Your Feedback</h2>
+        <p class="mb-4 text-blue-500">We will contact you as soon as possible!</p>
+        <form id="feedbackForm" class="flex flex-col gap-3">
+            <input type="text" placeholder="Your Name" required class="border p-2 rounded">
+            <input type="email" placeholder="Your Email" required class="border p-2 rounded">
+            <textarea placeholder="Your Feedback" required class="border p-2 rounded"></textarea>
+            <button type="submit" class="bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Send
+                Feedback</button>
+        </form>
+    </div>
+</div>
+
+
+<!-- логіка модалного вікна зворотнього звязку та кнопки повернення на початок -->
+<script>
+    // Модалка зворотного зв’язку
+    const openFeedbackBtn = document.getElementById("openFeedbackBtn");
+    const feedbackModal = document.getElementById("feedbackModal");
+    const closeFeedbackBtn = document.getElementById("closeFeedbackBtn");
+
+    openFeedbackBtn.addEventListener("click", () => {
+        feedbackModal.classList.remove("hidden");
+    });
+
+    closeFeedbackBtn.addEventListener("click", () => {
+        feedbackModal.classList.add("hidden");
+    });
+
+    window.addEventListener("click", (e) => {
+        if (e.target === feedbackModal) {
+            feedbackModal.classList.add("hidden");
+        }
+    });
+
+    // Кнопка "повернутись на початок сторінки"
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+</script>
+</div>
+
+
+<script src="script.js"></script>
+<script src="back.js"></script>
+</body>
+
+</html>

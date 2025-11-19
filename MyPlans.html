@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Plans</title>
+
+    <link rel="stylesheet" href="./dist/output.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fb.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+</head>
+
+<body class="bg-[#f5f5f5]">
+
+    <!-- Toast container -->
+    <div id="toast-container" class="fixed top-[80px] right-[40px] text-[20px] z-[100] flex flex-col gap-3"></div>
+
+    <!-- HEADER -->
+    <div class="section bg-[#015AD0]">
+        <div class="container">
+            <div class="flex justify-between items-center w-full py-[20px] text-white">
+
+            <div>
+                <a class="header-link text-[30px] font-bold text-white" href="index.html"  target="_blank">Travelapp</a>
+            </div>
+            
+            <div class="flex items-center gap-[40px] text-[20px] font-semibold text-white">
+                <a href="" class="header-link">About us</a>
+                <a href="planning.html" class="header-link" target="_blank">Planning</a>
+            
+                <a id="myPlansBtn" href="MyPlans.html" class="header-link" target="_blank" class="hidden">My Plans</a>
+            
+                <button id="signUpBtn"
+                    class="border border-white px-4 py-2 rounded hover:bg-white hover:text-[#015AD0] transition">Sign Up</button>
+            
+                <button id="signInBtn"
+                    class="border border-white px-4 py-2 rounded hover:bg-white hover:text-[#015AD0] transition">Sign In</button>
+            
+                <button id="signOutBtn"
+                    class="hidden border border-white px-4 py-2 rounded hover:bg-red-500 hover:border-red-500 transition">Sign
+                    Out</button>
+            
+            </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS (Sign Up / Sign In) -->
+    <div id="modalSignUp" class="fixed inset-0 bg-black bg-opacity-50 hidden flex justify-center items-center z-50">
+        <div class="bg-white p-8 rounded-lg w-[400px] relative text-black">
+            <span class="close-modal absolute top-2 right-4 text-2xl cursor-pointer">&times;</span>
+            <h2 class="text-2xl font-bold mb-4">Create Account</h2>
+            <form id="formSignUp" class="flex flex-col gap-4">
+                <input type="text" id="signupUsername" placeholder="Ваше Ім'я" required class="border p-2 rounded">
+                <input type="email" id="signupEmail" placeholder="Email" required class="border p-2 rounded">
+                <input type="password" id="signupPassword" placeholder="Password" required class="border p-2 rounded">
+                <button type="submit" class="bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalSignIn" class="fixed inset-0 bg-black bg-opacity-50 hidden flex justify-center items-center z-50">
+        <div class="bg-white p-8 rounded-lg w-[400px] relative text-black">
+            <span class="close-modal absolute top-2 right-4 text-2xl cursor-pointer">&times;</span>
+            <h2 class="text-2xl font-bold mb-4">Welcome Back</h2>
+            <form id="formSignIn" class="flex flex-col gap-4">
+                <input type="email" id="signinEmail" placeholder="Email" required class="border p-2 rounded">
+                <input type="password" id="signinPassword" placeholder="Password" required class="border p-2 rounded">
+                <button type="submit" class="bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Log In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONTENT-PLANS -->
+    <div class="container mx-auto mt-12">
+
+        <h1 class="text-4xl font-bold mb-6 text-blue-500">My Saved Plans</h1>
+
+        <div id="plansContainer" class="flex flex-col gap-6"></div>
+
+    </div>
+
+    <!-- логіка завантаження і відображення всіх збережених планів користувача -->
+    <script>
+        const container = document.getElementById("plansContainer");
+        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+        if (!currentUser) {
+            container.innerHTML = `
+                <p class='text-xl text-blue-500'>You must be logged in to see your plans.</p>
+            `;
+        } else if (!currentUser.plans || currentUser.plans.length === 0) {
+            container.innerHTML = `
+                <p class='text-xl text-blue-500'>You don't have any saved plans yet.</p>
+            `;
+        } else {
+            currentUser.plans.forEach(plan => {
+                const block = document.createElement("div");
+                block.className = "p-6 bg-white shadow-xl rounded-2xl border border-gray-200";
+
+                block.innerHTML = `
+                    <h2 class="text-2xl font-bold mb-2 text-blue-500">${plan.name}</h2>
+                    
+                    <div class="text-gray-700 text-lg">
+                        <p><strong>Dates:</strong> ${plan.dates.start} → ${plan.dates.end}</p>
+                        <p><strong>Total Budget:</strong> ${plan.budget.total}$</p>
+                    </div>
+
+                    <button class="mt-4 bg-[#015AD0] text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                        Open details
+                    </button>
+                `;
+
+                container.appendChild(block);
+            });
+        }
+    </script>
+
+
+    <script src="back.js"></script>
+    <script src="back2.js"></script>
+    <script src="script.js"> </script>
+
+</body>
+
+</html>

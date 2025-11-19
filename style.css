@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer utilities {
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
+
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/Montserrat/Montserrat-VariableFont_wght.ttf');
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+body {
+    font-family: 'Montserrat';
+    @apply text-mainTextBlack;
+}
+
+
+.wrapper {
+    @apply bg-[#051832] flex flex-col items-center min-h-[100vh] overflow-hidden;
+}
+
+
+.section {
+    @apply w-full flex flex-col items-center;
+}
+
+
+.container {
+    @apply max-w-[1430px] w-full;
+}
+
+.container2 {
+    @apply px-[25px] w-full;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* 
+хедер */
+.headerStyle {
+    padding: 10px 17px;
+    border-radius: 18px;
+    text-decoration: none;
+    @apply text-mainTextBlack
+}
+
+html,
+body {
+    position: relative;
+    height: 100%;
+}
+
+body {
+    background: #000;
+    font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+.swiper {
+    width: 500px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 200px;
+    height: 200px;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    border-radius: 30px;
+}
+
+
+
+
+.section-clouds {
+    position: relative;
+
+    overflow: hidden;
+    border-radius: 30px;
+}
+
+/* Хмарки через псевдоелемент */
+.section-clouds::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/clouds.png');
+    background-repeat: repeat;
+    background-size: 50px 50px;
+    /* 50px картинка + 50px відстань */
+    z-index: 0;
+    opacity: 0.3;
+    animation: floatClouds 6s ease-in-out infinite alternate;
+}
+
+
+/* Контент поверх хмарок */
+.section-clouds>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* Анімація гойдання хмарок */
+.section-clouds::before {
+    animation: floatClouds 1s ease-in-out infinite alternate;
+}
+
+@keyframes floatClouds {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+
+    /* рухаємо вниз на 10px */
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* Клас для кнопки */
+.pulse-button {
+    animation: pulse 1s infinite;
+}
+
+/* Keyframes для пульсації */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Загальний стиль для посилань у хедері */
+.header-link {
+    transition: all 0.3s ease;
+}
+
+/* Світіння при наведенні */
+.header-link:hover {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.8),
+        0 0 16px rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    /* можна трохи підсвітити колір */
+}
